@@ -10,6 +10,9 @@ app.secret_key = 'student_task_manager'
 @app.route('/login', methods=['GET', 'POST'])
 def login():
 
+    if 'user_id' in session:
+        return redirect('/')
+
     if request.method == 'POST':
 
         username = request.form['username']
@@ -55,11 +58,15 @@ def logout():
     session.clear()
 
     return redirect('/login')
-    
+
 #Dashboard (Home page)
 
 @app.route('/')
 def home():
+    
+    if 'user_id' not in session:
+       return redirect('/login')
+    
 
     connection = get_database_connection()
 
